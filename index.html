@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parabéns Laura Paulino Ramirez</title>
+<style>
+:root{--bg:#1c0d22;--pink:#ff3d8b;--orange:#ff8a3d;--ink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body{overflow-x:hidden}
+.page2{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .9s ease .3s;background:linear-gradient(160deg,#5a1066 0%,#c2185b 55%,#ff7a2f 100%);padding:16px 16px 16px;box-sizing:border-box}
+.page2.on{opacity:1}
+h1{margin:0 0 14px;text-align:center;font-size:clamp(24px,5vw,48px);font-weight:700;flex:none}
+.pic{flex:1;min-height:0;width:100%;display:flex;justify-content:center}
+.pic img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.bird{position:fixed;inset:0;z-index:5;cursor:pointer;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));transform-origin:50% 50%;transition:transform 1.5s cubic-bezier(.6,0,.3,1)}
+.paper{position:absolute;inset:0;clip-path:polygon(0 0,33% 0,66% 0,100% 0,100% 33%,100% 66%,100% 100%,66% 100%,33% 100%,0 100%,0 66%,0 33%);transition:clip-path 1.5s cubic-bezier(.6,0,.3,1)}
+.paper img{width:100%;height:100%;object-fit:cover;display:block}
+.paper svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s ease .3s}
+.fold .paper{clip-path:polygon(0 42%,20% 32%,34% 50%,58% 6%,66% 34%,100% 12%,80% 56%,70% 80%,46% 100%,40% 76%,26% 62%,12% 54%)}
+.fold .paper svg{opacity:1}
+.fold{transform:scale(.6) rotate(-6deg)}
+.fly{transition:transform 1.8s cubic-bezier(.5,0,.8,.5),opacity 1.8s ease!important;transform:translate(75vw,-70vh) scale(.12) rotate(22deg)!important;opacity:0}
+.hint{position:fixed;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));text-align:center;z-index:6;font-size:15px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);transition:opacity .4s;pointer-events:none}
+.hint.off{opacity:0}
+.gone{display:none}
+@media (prefers-reduced-motion:reduce){.bird,.paper,.paper svg,.page2{transition:none!important}}
+</style></head><body>
+<main class="page2" id="p2">
+  <h1>Parabéns Laura Paulino Ramirez</h1>
+  <div class="pic"><img src="img/foto2.jpg" alt="Laura"></div>
+</main>
+<div class="bird" id="bird" role="button" tabindex="0" aria-label="Toque para abrir">
+  <div class="paper">
+    <img src="img/foto1.jpg" alt="Foto de abertura">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,42 20,32 34,50 12,54" fill="#fff" fill-opacity=".18"/>
+      <polygon points="20,32 34,50 58,6" fill="#000" fill-opacity=".22"/>
+      <polygon points="34,50 58,6 66,34" fill="#fff" fill-opacity=".12"/>
+      <polygon points="66,34 100,12 80,56" fill="#000" fill-opacity=".28"/>
+      <polygon points="34,50 66,34 70,80 26,62" fill="#fff" fill-opacity=".1"/>
+      <polygon points="26,62 70,80 46,100 40,76" fill="#000" fill-opacity=".3"/>
+      <g stroke="#fff" stroke-opacity=".6" stroke-width=".3" fill="none"><path d="M34 50L66 34M34 50L70 80M20 32L58 6M66 34L80 56M26 62L40 76"/></g>
+    </svg>
+  </div>
+</div>
+<div class="hint" id="hint">Toque em qualquer lugar</div>
+<script>
+(function(){
+  var bird=document.getElementById('bird'),p2=document.getElementById('p2'),hint=document.getElementById('hint'),started=false;
+  function go(){
+    if(started)return;started=true;hint.classList.add('off');
+    var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    p2.classList.add('on');
+    if(still){bird.classList.add('gone');return;}
+    bird.classList.add('fold');
+    setTimeout(function(){bird.classList.add('fly')},1700);
+    setTimeout(function(){bird.classList.add('gone')},3600);
+  }
+  document.addEventListener('click',go);
+  document.addEventListener('keydown',go);
+})();
+</script></body></html>
